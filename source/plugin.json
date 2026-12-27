@@ -1,0 +1,139 @@
+{
+  "id": "lotuslamp-g",
+  "name": "LotusLamp G",
+  "version": "1.0.0",
+  "author": "Tudjix Lab",
+  "description": "Bluetooth-освещение LotusLamp. Управляйте гирляндой, торшером и другими MELK-OC21 по отдельности или вместе.",
+  "kind": "rust",
+  "main": "lotuslamp-g",
+  "arch": "arm64",
+  "api": 2,
+  "category": "home",
+  "icon": "icon.svg",
+  "min_core": "0.11.7",
+  "provides": [
+    "commands",
+    "tools"
+  ],
+  "permissions": [
+    "say",
+    "dialog"
+  ],
+  "command_prefixes": [
+    "лотус ламп",
+    "лотусламп"
+  ],
+  "settings": [
+  {
+    "key": "lamps",
+    "label": "Светильники",
+    "type": "repeater",
+    "item_label": "Светильник",
+    "add_label": "Добавить по MAC",
+    "hint": "Сохраните изменения. Цвет и яркость здесь — пресет. Для отправки нажмите «Применить пресет». Найденные через поиск лампы доступны в действиях.",
+    "max_items": 32,
+    "reorder": true,
+    "fields": [
+      {
+        "key": "name",
+        "type": "text",
+        "label": "Имя",
+        "default": ""
+      },
+      {
+        "key": "mac",
+        "type": "text",
+        "label": "MAC-адрес",
+        "default": ""
+      },
+      {
+        "key": "profile",
+        "type": "select",
+        "label": "Профиль MELK-OC21",
+        "options": ["53", "09"],
+        "default": "53"
+      },
+      {
+        "key": "aliases",
+        "type": "text",
+        "label": "Другие названия через запятую",
+        "default": ""
+      },
+      {
+        "key": "level",
+        "type": "range",
+        "label": "Яркость пресета",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "default": 70
+      },
+      {
+        "key": "color",
+        "type": "text",
+        "label": "Цвет пресета, название или #RRGGBB",
+        "default": "белый"
+      }
+    ],
+    "default": []
+  },
+  {
+    "key": "speak",
+    "type": "bool",
+    "label": "Озвучивать результат голосовой команды",
+    "default": true,
+    "hint": "Только после завершения записи Bluetooth. Доступность озвучки зависит от состояния диалога."
+  }
+],
+  "actions": [
+    {
+      "id": "on",
+      "label": "Включить"
+    },
+    {
+      "id": "off",
+      "label": "Выключить"
+    },
+    {
+      "id": "brightness",
+      "label": "Яркость"
+    },
+    {
+      "id": "color",
+      "label": "Цвет"
+    },
+    {
+      "id": "preset",
+      "label": "Применить пресет"
+    },
+    {
+      "id": "mode",
+      "label": "Эффект"
+    },
+    {
+      "id": "speed",
+      "label": "Скорость"
+    },
+    {
+      "id": "state",
+      "label": "Состояние"
+    },
+    {
+      "id": "scan",
+      "label": "Поиск Bluetooth"
+    },
+    {
+      "id": "found",
+      "label": "Найденные устройства"
+    },
+    {
+      "id": "manage",
+      "label": "Настроить найденные"
+    },
+    {
+      "id": "history",
+      "label": "Последние операции"
+    }
+  ]
+}
