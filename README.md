@@ -4,7 +4,7 @@
 
 Разработчик: **Tudjix Lab**  
 Версия: **1.0.0**  
-Plugin ID: `lotuslamp-g`  
+Plugin ID: `lotuslamp-j`  
 Тип: Rust  
 Архитектура: ARM64  
 YaJarvis API: 2  
